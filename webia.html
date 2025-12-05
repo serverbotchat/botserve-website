@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotServe – Chatbots para tu negocio</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; background:#f5f5f5; }
+        header { background:#111827; color:white; padding:40px 20px; text-align:center; }
+        header h1 { margin:0; font-size:2.6rem; }
+        header p { opacity:0.8; font-size:1.2rem; }
+
+        nav { background:#1f2937; padding:10px; text-align:center; }
+        nav a { color:white; margin:0 15px; text-decoration:none; font-size:1rem; }
+
+        .section { padding:60px 20px; max-width:1000px; margin:auto; }
+
+        .features { display:flex; gap:20px; flex-wrap:wrap; }
+        .card { background:white; padding:25px; border-radius:10px; flex:1; min-width:250px;
+                box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+
+        #demo { background:white; padding:25px; border-radius:10px; 
+                box-shadow:0 3px 10px rgba(0,0,0,0.1); max-width:450px; margin:auto; }
+
+        .chat-box { height:300px; overflow-y:auto; background:#e5e7eb; 
+                    padding:10px; border-radius:8px; margin-bottom:10px; }
+        .msg { margin:8px 0; padding:10px; border-radius:8px; max-width:80%; }
+        .bot { background:#d1d5db; align-self:flex-start; }
+        .user { background:#2563eb; color:white; align-self:flex-end; }
+
+        footer { margin-top:40px; padding:20px; text-align:center; background:#111827; color:white; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BotServe</h1>
+    <p>Automatiza tu negocio con chatbots inteligentes diseñados a medida</p>
+</header>
+
+<nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#precios">Precios</a>
+    <a href="#demo">Demo</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="servicios" class="section">
+    <h2>¿Qué hacemos?</h2>
+    <p>En BotServe creamos chatbots profesionales para negocios que quieren automatizar atención al cliente, ventas y procesos internos.</p>
+
+    <div class="features">
+        <div class="card">
+            <h3>Chatbots para WhatsApp</h3>
+            <p>Automatiza respuestas, ventas, pagos y seguimiento por WhatsApp 24/7.</p>
+        </div>
+
+        <div class="card">
+            <h3>Chatbots para Web</h3>
+            <p>Asistentes inteligentes integrados en tu página web o tienda online.</p>
+        </div>
+
+        <div class="card">
+            <h3>Chatbots a Medida</h3>
+            <p>Soluciones avanzadas conectadas con tu CRM, base de datos o sistemas internos.</p>
+        </div>
+    </div>
+</section>
+
+<section id="precios" class="section">
+    <h2>Planes y Precios</h2>
+    <div class="features">
+
+        <div class="card">
+            <h3>Plan Básico – $49/mes</h3>
+            <p>Chatbot simple para web o WhatsApp<br>Respuestas frecuentes<br>Soporte básico</p>
+        </div>
+
+        <div class="card">
+            <h3>Plan Pro – $99/mes</h3>
+            <p>Chatbot avanzado<br>Flujos personalizados<br>Integración con sistemas externos</p>
+        </div>
+
+        <div class="card">
+            <h3>Plan Empresarial – Desde $199/mes</h3>
+            <p>Soluciones completamente personalizadas<br>IA avanzada<br>Integraciones a medida</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="demo" class="section">
+    <h2>Demo en vivo</h2>
+    <p>Esto es lo que verán tus clientes: un chatbot funcional listo para personalizar.</p>
+
+    <div id="demo">
+        <div class="chat-box" id="chatBox"></div>
+        <input type="text" id="inputMsg" placeholder="Escribe un mensaje..." style="width:100%; padding:10px;">
+        <button onclick="sendMessage()" style="margin-top:10px; width:100%; padding:10px;">Enviar</button>
+    </div>
+</section>
+
+<script>
+function sendMessage() {
+    let box = document.getElementById("chatBox");
+    let input = document.getElementById("inputMsg");
+    let text = input.value.trim();
+    if (!text) return;
+
+    box.innerHTML += `<div class="msg user">${text}</div>`;
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
+
+    setTimeout(() => {
+        let reply = botReply(text);
+        box.innerHTML += `<div class="msg bot">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+    }, 600);
+}
+
+function botReply(msg) {
+    msg = msg.toLowerCase();
+
+    if (msg.includes("hola")) return "¡Hola! ¿En qué puedo ayudarte?";
+    if (msg.includes("precio") || msg.includes("plan"))
+        return "Nuestros planes van desde $49 hasta soluciones empresariales. ¿Quieres que te recomiende uno?";
+    if (msg.includes("whatsapp"))
+        return "Sí, creamos chatbots para WhatsApp con automatización completa.";
+    if (msg.includes("demo"))
+        return "Esta es la demo :) Podemos personalizarla para tu negocio.";
+    
+    return "Puedo ayudarte con precios, servicios y demos. ¿Qué te gustaría saber?";
+}
+</script>
+
+<section id="contacto" class="section">
+    <h2>Contacto</h2>
+    <p>¿Listo para un chatbot profesional? Escríbenos:</p>
+    <p><strong>Email:</strong> contacto@botserve.com</p>
+    <p><strong>WhatsApp:</strong> +00 000 000 000</p>
+</section>
+
+<footer>
+    BotServe © 2025 – Chatbots profesionales para negocios
+</footer>
+
+</body>
+</html>
